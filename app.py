@@ -52,6 +52,39 @@ budget_dict = {
     "Rent": rent_budget
 }
 
+# ---------------- CSV INSTRUCTIONS (COLLAPSIBLE) ----------------
+
+with st.expander("📌 Click here to see required CSV format"):
+
+    st.markdown("""
+    Your CSV file must contain the following columns:
+
+    • **Date** → Format: YYYY-MM-DD  
+    • **Category** → Example: Food, Rent, Transport  
+    • **Amount** → Numeric values only (No ₹ symbol)
+
+    Example format:
+
+    Date,Category,Amount  
+    2026-01-01,Food,250  
+    2026-01-05,Rent,10000  
+    2026-02-01,Transport,500  
+    """)
+
+    sample_csv = """Date,Category,Amount
+2026-01-01,Food,250
+2026-01-05,Rent,10000
+2026-02-01,Transport,500
+"""
+
+    st.download_button(
+        label="📥 Download CSV Template",
+        data=sample_csv,
+        file_name="expense_template.csv",
+        mime="text/csv"
+    )
+
+
 uploaded_file = st.file_uploader("Upload Expense CSV File", type=["csv"])
 
 if uploaded_file:
@@ -171,3 +204,4 @@ if uploaded_file:
 
 else:
     st.info("Upload a CSV file to start.")
+
